@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this formal development in the order shown."
+type: software
+license: Apache-2.0
+title: "The permuton limit of uniquely sorted permutations avoiding 231"
+authors:
+  - family-names: "Colleluori"
+    given-names: "Davide"
+    orcid: "https://orcid.org/0009-0009-5145-5279"

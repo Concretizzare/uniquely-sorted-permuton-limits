@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Diagonal permuton limit for uniquely sorted 231-avoiding permutations
+  description: >-
+    Choose uniformly from the permutations of length 2m+1 that avoid 231
+    and have exactly one preimage under West's stack-sorting map. Their
+    square permutons converge in probability for the weak topology to the
+    law of (U,U), with U uniform on the unit interval. The proof bounds
+    the mean inversion count of this physical family using formal power
+    series and transfers the bound to the random probability measures.
+  authors:
+    - Davide Colleluori
+  responsible_maintainers:
+    - Davide Colleluori
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.PR]
+  msc2020: ["05A05", "05A15", "60F05"]
+
+sources:
+  - title: The permuton limit of uniquely sorted permutations avoiding 231
+    type: original-proof
+    relationship: other
+    authors: [Davide Colleluori]
+    location: Accompanying manuscript in the release
+    license: CC-BY-4.0
+  - title: "Mini-Workshop: Permutation Patterns"
+    type: paper
+    authors: [Miklós Bóna, Mathilde Bouvel, Robert Brignall, Jay Pantone]
+    contributors:
+      - name: Colin Defant
+        role: problem-proposer
+      - name: Justin Troyka
+        role: editor of the Open Problems section
+    id: "doi:10.4171/OWR/2024/6"
+    location: "https://publications.mfo.de/bitstream/handle/mfo/4113/OWR_2024_06.pdf?sequence=4#page=15"
+    relationship: background
+    note: Problem 8, p. 287, asks the limit question for any fixed forbidden pattern.
+    license: CC-BY-SA-4.0
+  - title: Catalan intervals and uniquely sorted permutations
+    type: paper
+    authors: [Colin Defant]
+    id: "arXiv:1904.02627"
+    location: https://arxiv.org/abs/1904.02627
+    relationship: background
+    note: Section 6 gives a bijection with Tamari intervals and a count for this family.
+  - title: On the scaling of random Tamari intervals and Schnyder woods of random triangulations
+    type: paper
+    authors: [Guillaume Chapuy]
+    id: "arXiv:2403.18719"
+    location: https://arxiv.org/abs/2403.18719
+    relationship: background
+    note: Scaling of paths in Tamari intervals. The proof uses an inversion estimate on physical permutations.
+
+status:
+  scope: >-
+    The conclusion concerns the uniquely sorted 231-avoiding case of
+    Problem 8. It includes existence of a nonempty family at every odd
+    size and the diagonal limit for genuine square permutons. The case
+    of other patterns, the unrestricted case, and the image of West's
+    map are outside this formalization. A sharp asymptotic constant for
+    the mean inversion count is outside the formalized claim.
+  # Counts cover Solution and its proof dependencies. Challenge holds two proposed statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT]
+      framework: Codex
+      tool_setup: Lean 4, Mathlib, Lake, shell, Python enumeration
+    - method: agent
+      models: [Anthropic Claude]
+      tool_setup: Alternative inversion-bound derivation
+  notes: >-
+    Davide Colleluori and Luca Franchi chose the research problem and method.
+    OpenAI agents developed the mathematical argument, wrote the Lean proof
+    and drafted the manuscript. Anthropic Claude contributed an alternative
+    derivation of an inversion bound. Separate agent sessions checked the
+    mathematical argument and compared formulas with direct enumeration.
+
+fidelity:
+  divergences: >-
+    The statement specializes Defant's open question to the classical pattern
+    231 and writes convergence in probability as vanishing mass outside each
+    weak neighborhood. Probability measures are on the ambient real plane,
+    with the cells and the diagonal supported on the unit square.
+
+review:
+  status: self-assessed
+  notes: >-
+    The source proof and statement were checked in Lean. Agent review checked
+    the statement against the report and compared finite cases with direct
+    permutation enumeration.
+
+alignment:
+  namespace: DefantProblem8
+  statements:
+    - source: Oberwolfach Report 6/2024, Problem 8, the uniquely sorted 231-avoiding case
+      lean: DefantProblem8.uniform_231_diagonal
+      module: Solution
+      status: proved
