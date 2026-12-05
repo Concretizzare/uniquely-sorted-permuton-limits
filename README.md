@@ -4,9 +4,9 @@ Manuscript author: Davide Colleluori.
 
 See [the paper](https://github.com/Concretizzare/uniquely-sorted-permuton-limits/releases/download/v1.0.0/paper.pdf) for the theorem and its scope. The release includes the manuscript source and its licence.
 
-## Contributions
+## Contributions and use of AI
 
-Davide Colleluori and Luca Franchi chose the research method. The manuscript describes how Claude (Anthropic) and OpenAI models contributed to the mathematical argument, formalization and checks.
+Davide Colleluori and Luca Franchi chose the research approach; Davide Colleluori directed the project. OpenAI models developed the main argument and the Lean formalization, and drafted the manuscript. Claude (Anthropic) gave a separate derivation of the subquadratic bound for the mean number of inversions and reviewed the proof and the formalization.
 
 ## Reproduction
 
